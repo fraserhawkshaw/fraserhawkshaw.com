@@ -2,7 +2,7 @@
 "use strict";
 // Web app that emails the signed PDF to Fraser Hawkshaw Media and the signer (Google Apps Script in Fraser's account)
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbwhaxHabcWoOWHTd0IesyCwdwHe110lHHTCSCA3Kea3gZ72Hzc2cxr3kIcOR3zk25fgVg/exec";
-const PDF_URL = "freelance-creative-services-agreement.pdf";
+const PDF_URL = "freelance-creative-services-agreement.pdf?v=2027";
 const COMPANY = {name:"Fraser Hawkshaw", role:"Director", company:"Fraser Hawkshaw Media Limited", email:"contact@fraserhawkshaw.com"};
 // Where the lines are on the last page of the PDF (points from the top of the page)
 const LINES = {freelancer:{name:171.5, role:231.5, sig:291.5, date:351.5}, company:{name:457.5, role:517.5, sig:577.5, date:637.5}};
@@ -153,7 +153,7 @@ async function buildPdf(d){
     y = yy - 22;
   };
   page.drawText("Electronic signing record", {x: 54, y, size: 18, font: bold, color: ink}); y -= 22;
-  page.drawText(pdfSafe("Freelance Creative Services Agreement - Fraser Hawkshaw Media Limited"), {x: 54, y, size: 11, font: helv, color: rgb(0.42, 0.46, 0.53)}); y -= 36;
+  page.drawText(pdfSafe("Freelance Creative Services Agreement (2027 version) - Fraser Hawkshaw Media Limited"), {x: 54, y, size: 11, font: helv, color: rgb(0.42, 0.46, 0.53)}); y -= 36;
   line("Document reference", d.ref);
   line("Signed by", d.name);
   if (d.business) line("On behalf of", d.business);
